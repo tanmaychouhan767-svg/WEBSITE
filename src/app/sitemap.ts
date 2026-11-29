@@ -1,6 +1,13 @@
 import type { MetadataRoute } from "next";
+import { articles } from "@/content/insights";
+import { portfolioCollections } from "@/content/portfolio";
 import { allowIndexing, siteUrl } from "@/lib/site-config";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return allowIndexing && siteUrl ? [{ url: siteUrl.href }] : [];
+  if (!allowIndexing || !siteUrl) return [];
+  const paths = ["/", "/insights", ...articles.map(({ slug }) => `/insights/${slug}`)];
+  for (const collection of portfolioCollections) {
+    paths.push(collection.path, ...collection.entries.map(({ slug }) => `${collection.path}/${slug}`));
+  }
+  return paths.map((path) => ({ url: new URL(path, siteUrl).href }));
 }

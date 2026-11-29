@@ -28,6 +28,11 @@ export function ConsultationBooking({
   return (
     <details
       className="booking"
+      onKeyDown={(event) => {
+        if (event.key !== "Escape" || !event.currentTarget.open) return;
+        event.currentTarget.open = false;
+        event.currentTarget.querySelector("summary")?.focus();
+      }}
       onToggle={(event) => {
         if (event.currentTarget.open) setCalendarRequested(true);
       }}
