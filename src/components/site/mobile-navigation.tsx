@@ -1,50 +1,52 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 
-type MobileNavigationProps = {
-  links: ReadonlyArray<{ href: string; label: string }>;
-  children: ReactNode;
-};
-
-export function MobileNavigation({ links, children }: MobileNavigationProps) {
+export function MobileNavigation({ links }: { links: readonly { href: string; label: string }[] }) {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const menuButton = useRef<HTMLButtonElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!open) return;
-
-    function handleEscape(event: KeyboardEvent) {
+    function onKey(event: KeyboardEvent) {
       if (event.key === "Escape") {
         setOpen(false);
-        menuButton.current?.focus();
+        button.current?.focus();
       }
     }
-
-    document.addEventListener("keydown", handleEscape);
-    return () => document.removeEventListener("keydown", handleEscape);
+    function onPointer(event: PointerEvent) {
+      if (event.target instanceof Node && !panel.current?.contains(event.target) && !button.current?.contains(event.target)) {
+        setOpen(false);
+      }
+    }
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onPointer);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPointer);
+    };
   }, [open]);
 
   return (
     <>
-      <div className={open ? "navlinks open" : "navlinks"} id="navlinks">
+      <button className="menu" type="button" ref={button} aria-controls="navlinks"
+        aria-expanded={open} aria-label={open ? "Close menu" : "Menu"} onClick={() => setOpen(!open)}>
+        <span>Menu</span>
+        <span className="menu-icon" aria-hidden="true">{open ? "×" : "≡"}</span>
+      </button>
+      <div ref={panel} className={open ? "navlinks open" : "navlinks"} id="navlinks"
+        onBlur={(event) => {
+          if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget) && event.relatedTarget !== button.current) setOpen(false);
+        }}>
         {links.map(({ href, label }) => (
-          <a key={href} href={href} onClick={() => setOpen(false)}>
-            {label}
-          </a>
+          <Link key={href} href={href} aria-current={href === pathname || pathname.startsWith(href + "/") ? "page" : undefined}
+            onClick={() => setOpen(false)}>{label}</Link>
         ))}
       </div>
-      {children}
-      <button
-        className="menu"
-        type="button"
-        ref={menuButton}
-        aria-controls="navlinks"
-        aria-expanded={open}
-        onClick={() => setOpen((previous) => !previous)}
-      >
-        Menu
-      </button>
     </>
   );
 }

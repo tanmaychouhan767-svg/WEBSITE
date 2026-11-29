@@ -14,7 +14,7 @@ export function getCalendlyUrl(value = process.env.NEXT_PUBLIC_CALENDLY_URL) {
 }
 
 function parsePublicUrl(value: string | undefined) {
-  if (!value || !value.startsWith("https://") || /[\\?#]/.test(value)) {
+  if (!value || !value.startsWith("https://") || /[\\?#\s]/.test(value)) {
     return undefined;
   }
   try {
@@ -34,4 +34,5 @@ export const siteUrl = publicUrl?.pathname === "/" ? publicUrl : undefined;
 export const allowIndexing =
   Boolean(siteUrl) &&
   process.env.SITE_INDEXABLE === "true" &&
-  (!process.env.CONTEXT || process.env.CONTEXT === "production");
+  (!process.env.CONTEXT || process.env.CONTEXT === "production") &&
+  process.env.NETLIFY_DEV !== "true";

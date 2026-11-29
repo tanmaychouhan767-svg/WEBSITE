@@ -9,6 +9,7 @@ const contentSecurityPolicy = [
   "style-src 'self'",
   "style-src-attr 'none'",
   "img-src 'self'",
+  "media-src 'self'",
   "font-src 'self'",
   "connect-src 'self'",
   "object-src 'none'",

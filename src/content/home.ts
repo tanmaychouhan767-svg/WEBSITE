@@ -1,73 +1,67 @@
 export const site = {
   title: "VAJREX — Built for Growth. Not Just Visibility.",
   description:
-    "VAJREX helps healthcare professionals, real estate businesses and ambitious brands build authority and generate meaningful opportunities through strategic content and performance marketing.",
+    "VAJREX helps established healthcare, real estate, e-commerce and finance businesses and independent experts build authority through strategic content and performance marketing.",
   themeColor: "#f8f7f3",
 };
 
 export const navigation = [
-  { href: "#services", label: "Services" },
-  { href: "#industries", label: "Industries" },
-  { href: "#work", label: "Our work" },
-  { href: "#insights", label: "Insights" },
-  { href: "#about", label: "About" },
-  { href: "#contact", label: "Contact" },
+  { href: "/#services", label: "Services" },
+  { href: "/industries", label: "Industries" },
+  { href: "/work", label: "Work" },
+  { href: "/case-studies", label: "Case studies" },
+  { href: "/insights", label: "Insights" },
+  { href: "/#about", label: "About" },
 ];
 
 export const hero = {
-  eyebrow: "Independent growth agency / Strategy-led marketing",
+  eyebrow: "Strategy-led marketing agency",
   heading: "Built for growth.",
   emphasis: "Not just visibility.",
   description:
-    "We help ambitious professionals and businesses build authority, attract the right audience and turn attention into meaningful business opportunities.",
-  ribbon: [
-    "STRATEGY FIRST",
-    "EXPERT-LED CONTENT",
-    "PERFORMANCE MARKETING",
-    "MEANINGFUL OPPORTUNITIES",
-  ],
+    "We help professionals and businesses build authority and turn the right audience’s attention into meaningful inquiries.",
 };
 
 export const services = {
-  eyebrow: "01 / What we do",
+  eyebrow: "What we do",
   heading: "Growth has a",
   emphasis: "strategy.",
   description:
-    "We choose the work that serves your business objectives, rather than starting with a fixed number of posts or reels.",
+    "Choose the right mix of positioning, content and campaigns for your business goals.",
   items: [
     {
-      label: "01 / AUTHORITY",
+      label: "AUTHORITY",
       title: "Brand & authority building",
       description:
-        "Build a recognizable professional presence through positioning, expert perspectives and a consistent voice.",
+        "Clarify what sets you apart and build a professional voice people recognize.",
       scope: "Personal branding · Organic growth",
     },
     {
-      label: "02 / CONTENT",
+      label: "CONTENT",
       title: "Strategic content marketing",
       description:
-        "Turn real expertise into clear, knowledge-led content that helps audiences understand what you do and why it matters.",
+        "Answer the questions your customers ask with articles, videos and practical guides.",
       scope: "Content strategy · Educational video",
     },
     {
-      label: "03 / REACH",
+      label: "REACH",
       title: "Performance marketing",
       description:
-        "Plan, run and refine paid campaigns based on relevant audiences and meaningful business objectives.",
+        "Reach the people most likely to need your services with focused paid campaigns.",
       scope: "Meta Ads · Google Ads",
     },
     {
-      label: "04 / ACQUISITION",
+      label: "ACQUISITION",
       title: "Lead generation",
       description:
-        "Connect marketing with qualified inquiries, track performance and identify opportunities for improvement.",
+        "Generate relevant inquiries and learn which campaigns lead to better conversations.",
       scope: "Campaigns · Lead quality",
     },
   ],
 };
 
 export const approach = {
-  eyebrow: "02 / Our philosophy",
+  eyebrow: "The growth journey",
   heading: "We start with your business.",
   emphasis: "Not a content calendar.",
   steps: [
@@ -98,100 +92,12 @@ export const approach = {
   ],
 };
 
-export const industries = {
-  eyebrow: "03 / Who we work with",
-  heading: "Expertise meets",
-  emphasis: "opportunity.",
-  description:
-    "For businesses where credibility and trust matter as much as reach.",
-  items: [
-    {
-      symbol: "✳",
-      title: "Healthcare & clinics",
-      description:
-        "For dermatologists, dentists and independent doctors: build a professional presence and communicate expertise through responsible educational content.",
-    },
-    {
-      symbol: "▥",
-      title: "Real estate",
-      description:
-        "For developers and property businesses: explain property value, inform interested buyers and generate relevant inquiries without promising investment returns.",
-    },
-    {
-      symbol: "↗",
-      title: "Ambitious businesses",
-      description:
-        "For other service-led businesses seeking stronger positioning, relevant audiences and a more purposeful marketing strategy.",
-    },
-  ],
-};
-
-export const work = {
-  eyebrow: "04 / Selected work",
-  heading: "Let the work",
-  emphasis: "speak.",
-  description:
-    "Our portfolio will bring together real projects, content and the thinking behind each campaign.",
-  notice:
-    "approved client projects and verified performance results are not yet added. The spaces below are reserved for genuine examples.",
-  items: [
-    {
-      placeholder: "Approved client project",
-      title: "Case study 01",
-      description:
-        "Business challenge, strategy, execution and verified outcomes.",
-    },
-    {
-      placeholder: "Approved client project",
-      title: "Case study 02",
-      description:
-        "Business challenge, strategy, execution and verified outcomes.",
-    },
-    {
-      placeholder: "Approved video or creative",
-      title: "Content showcase",
-      description:
-        "Selected educational content and campaign creative, with context.",
-    },
-  ],
-};
-
-export const insights = {
-  eyebrow: "05 / Insights",
-  heading: "Ideas worth",
-  emphasis: "sharing.",
-  description:
-    "Practical perspectives on authority, marketing and customer acquisition.",
-  items: [
-    {
-      category: "Content strategy",
-      title: "Why useful content beats posting for the sake of posting",
-      summary:
-        "Start with the questions your audience actually needs answered.",
-      body: "Instead of planning around a quota, map common audience questions to the stages of their decision. A clear explanation, a practical example or a thoughtful answer can be more useful than a high-production video with little substance. Measure what people do next, not just what they watch.",
-    },
-    {
-      category: "Professional branding",
-      title: "Building authority without chasing every trend",
-      summary:
-        "Clarity and consistency create a recognizable professional voice.",
-      body: "Identify the topics you can explain with confidence, use accessible language and distinguish general education from individual advice. Keep your tone consistent. A professional presence should help people understand your expertise while respecting their privacy and their ability to make informed choices.",
-    },
-    {
-      category: "Performance",
-      title: "What makes an inquiry valuable?",
-      summary: "More leads are not necessarily better leads.",
-      body: "A useful inquiry comes from someone whose needs match the service and who has a genuine reason to learn more. Review the source, relevance and follow-up outcomes of inquiries with the business team. That feedback can help identify where campaigns should improve.",
-    },
-  ],
-};
-
 export const about = {
-  eyebrow: "06 / About VAJREX",
+  eyebrow: "About VAJREX",
   heading: "Growth is the work.",
   emphasis: "Everything else serves it.",
   description:
-    "VAJREX is a strategic growth agency focused on helping businesses communicate their expertise, build authority and create meaningful opportunities through content and performance marketing.",
+    "VAJREX helps businesses turn expertise into a clear market position and build demand through content and paid campaigns.",
   mission:
     "Build marketing strategies grounded in business goals, meaningful communication and measurable progress.",
   vision:
@@ -199,23 +105,36 @@ export const about = {
 };
 
 export const faq = {
-  eyebrow: "07 / Frequently asked",
+  eyebrow: "Frequently asked",
   heading: "A few things to know.",
   items: [
     {
-      question: "Do you sell fixed content packages?",
-      answer:
-        "We prefer to recommend a scope based on your business objectives, audience and available resources. The agreed scope and terms should always be clear before work begins.",
+      question: "How are budget and pricing decided?",
+      answer: "We discuss the work, delivery needs and available resources before recommending a scope. For paid campaigns, distinguish media spend from the cost of planning, production and management.",
     },
     {
-      question: "Which businesses do you work with?",
-      answer:
-        "Our primary focus is independent healthcare practices and real estate businesses, while we also consider other service-led businesses.",
+      question: "When should we expect to see progress?",
+      answer: "Timing depends on the starting point. Early milestones can include research, positioning and campaign setup. We use the resulting data to decide what to refine and when.",
     },
     {
-      question: "Can you guarantee a specific number of leads or revenue?",
-      answer:
-        "No. Outcomes depend on factors including the offer, market, budget and follow-up. We focus on agreed objectives, tracking and optimization rather than guaranteed results.",
+      question: "How will we measure progress?",
+      answer: "We agree on objectives and reporting at the start. We track inquiry relevance, follow-up and campaign costs. Results depend on the offer, market, budget and follow-up.",
+    },
+    {
+      question: "Who owns the accounts and creative?",
+      answer: "We clarify account access, source files and usage rights in the project agreement before work begins. Any third-party licensing restrictions should be clear at that point.",
+    },
+    {
+      question: "What does onboarding look like?",
+      answer: "We start with the offer, audience and current marketing. We agree who approves work, what access is needed and how we will communicate before production starts.",
+    },
+    {
+      question: "How do you handle healthcare content?",
+      answer: "We focus on general education and ask the practice to review clinical claims. Please leave out patient details, medical records and private appointment information.",
+    },
+    {
+      question: "Can the scope change as we learn?",
+      answer: "Yes. If audience feedback or campaign performance changes the priorities, we discuss the impact on scope, budget and timing before making changes.",
     },
     {
       question: "What happens in an initial strategy conversation?",
@@ -226,11 +145,9 @@ export const faq = {
 };
 
 export const contact = {
-  eyebrow: "08 / Start a conversation",
+  eyebrow: "Start a conversation",
   heading: "Where do you want your business to",
   emphasis: "go next?",
   description:
-    "Tell us about your goals. We can explore what a focused growth strategy could look like for your business.",
-  bookingNotice:
-    "Preview mode: the booking calendar is not connected yet. No appointment is created and no personal information is collected.",
+    "We’ll discuss your goals, where inquiries come from and what to prioritize next.",
 };

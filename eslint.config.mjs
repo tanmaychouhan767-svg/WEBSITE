@@ -11,5 +11,12 @@ export default defineConfig([
   {
     files: ["src/**/*.{ts,tsx}"],
     extends: [next.configs["core-web-vitals"], reactHooks.configs.flat.recommended],
+    rules: {
+      "no-restricted-syntax": [
+        "error",
+        { selector: "JSXAttribute[name.name='style']", message: "Use a class or an SVG presentation attribute under the production CSP." },
+        { selector: "AssignmentExpression[left.property.name='innerHTML']", message: "Render data as React text." },
+      ],
+    },
   },
 ]);

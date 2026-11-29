@@ -1,6 +1,7 @@
+import Link from "next/link";
 export function BrandLink() {
   return (
-    <a className="logo" href="#top" aria-label="VAJREX home">
+    <Link className="logo" href="/#top" aria-label="VAJREX home">
       <svg
         className="brand-mark"
         viewBox="0 0 242 48"
@@ -19,6 +20,6 @@ export function BrandLink() {
           <path d="M60 9L73 37L86 9 M91 37L103 9L115 37 M96 26H110 M120 32L125 37H134L139 32V9 M149 37V9H163L169 15V20L163 25H149 M159 25L170 37 M197 9H180V37H197 M180 23H193 M207 9L230 37 M230 9L207 37" />
         </g>
       </svg>
-    </a>
+    </Link>
   );
 }

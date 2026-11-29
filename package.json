@@ -11,7 +11,9 @@
     "start": "next start",
     "lint": "eslint . --max-warnings=0",
     "typecheck": "next typegen && tsc --noEmit",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "prebuild": "node scripts/validate-portfolio.mjs",
+    "security:check": "node scripts/check-secrets.mjs && node --test scripts/security.test.mjs"
   },
   "dependencies": {
     "next": "16.4.6",

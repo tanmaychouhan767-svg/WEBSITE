@@ -1,5 +1,7 @@
+import { ArrowIcon } from "./arrow-icon";
 import { navigation } from "@/content/home";
 import { BrandLink } from "./brand-link";
+import { BookingLink } from "./consultation-booking";
 import { MobileNavigation } from "./mobile-navigation";
 
 export function SiteHeader() {
@@ -7,11 +9,8 @@ export function SiteHeader() {
     <header>
       <nav className="wrap" aria-label="Main navigation">
         <BrandLink />
-        <MobileNavigation links={navigation}>
-          <a className="btn nav-cta" href="#contact">
-            {"Let's talk"} <span aria-hidden="true">↗</span>
-          </a>
-        </MobileNavigation>
+        <MobileNavigation links={navigation} />
+        <BookingLink className="btn nav-cta">Let’s talk <ArrowIcon /></BookingLink>
       </nav>
     </header>
   );
