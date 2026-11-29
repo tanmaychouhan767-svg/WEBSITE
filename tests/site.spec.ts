@@ -73,7 +73,7 @@ test("consultation uses one destination and handles the active booking configura
     if (request.url().startsWith(bookingFixture)) calendarRequests++;
   });
   await page.goto("/");
-  await expect(page.getByRole("link", { name: "Let's talk" })).toHaveAttribute("href", "#contact");
+  await expect(page.getByRole("link", { name: "Let's talk" })).toHaveAttribute("href", "/#contact");
   await page.getByRole("link", { name: "Discuss your growth" }).click();
   await expect(page).toHaveURL(/#contact$/);
   expect(calendarRequests).toBe(0);
@@ -93,6 +93,10 @@ test("consultation uses one destination and handles the active booking configura
     await expect(iframe).toHaveAttribute("title", /VAJREX.*Calendly/);
     await iframe.scrollIntoViewIfNeeded();
     await expect.poll(() => calendarRequests).toBe(1);
+    await book.focus();
+    await page.keyboard.press("Escape");
+    await expect(book).toBeFocused();
+    await expect(iframe).toBeHidden();
   } else {
     await expect(page).toHaveURL(/#booking-status$/);
     await expect(page.locator("#booking-status")).toContainText("the booking calendar is not connected yet");
@@ -121,11 +125,18 @@ test("desktop navigation and native disclosures support keyboard interaction", a
   await expect(page.getByRole("link", { name: "Skip to content" })).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/#main$/);
-  const nav = page.getByRole("navigation");
+  const nav = page.getByRole("navigation", { name: "Main navigation" });
   await nav.getByRole("link", { name: "Services" }).click();
   await expect(page).toHaveURL(/#services$/);
-  await expect(page.locator("details.faq")).toHaveCount(4);
-  await expect(page.locator("#insights details")).toHaveCount(3);
+  await expect(page.locator("#insights article")).toHaveCount(3);
+  const questions = page.locator("details.faq");
+  await questions.nth(0).locator("summary").focus();
+  await page.keyboard.press("Enter");
+  await questions.nth(1).locator("summary").focus();
+  await page.keyboard.press("Enter");
+  await expect(questions.nth(0)).not.toHaveAttribute("open", "");
+  await expect(questions.nth(1)).toHaveAttribute("open", "");
+  await page.keyboard.press("Enter");
   for (const detail of await page.locator("details").all()) {
     await detail.locator("summary").focus();
     await page.keyboard.press("Enter");
@@ -157,8 +168,8 @@ test("mobile menu closes with Escape and when following a section link", async (
   await expect(nav).toBeHidden();
 });
 
-for (const width of [320, 390, 768, 1024, 1440]) {
-  test("V2 layout at " + width + "px has no page overflow", async ({ page }) => {
+for (const width of [320, 390, 768, 1024, 1440, 1920, 2560]) {
+  test("V4 layout at " + width + "px has no page overflow", async ({ page }) => {
     test.skip(mode !== "missing");
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/");
@@ -167,15 +178,58 @@ for (const width of [320, 390, 768, 1024, 1440]) {
     const layout = await page.evaluate(() => ({
       width: document.documentElement.scrollWidth,
       services: getComputedStyle(document.querySelector("#services .grid")!).gridTemplateColumns.split(" ").length,
-      industries: getComputedStyle(document.querySelector("#industries .three")!).gridTemplateColumns.split(" ").length,
+      journey: getComputedStyle(document.querySelector("#approach .process")!).gridTemplateColumns.split(" ").length,
     }));
     expect(layout).toEqual({
       width,
-      services: width <= 520 ? 1 : 2,
-      industries: width <= 520 ? 1 : width <= 860 ? 2 : 3,
+      services: width <= 455 ? 1 : width <= 1100 ? 2 : 4,
+      journey: width <= 720 ? 1 : 4,
     });
   });
 }
+
+test("portfolio and insight routes have useful navigation and metadata", async ({ page, request }) => {
+  await page.goto("/");
+  const main = page.getByRole("main");
+  await main.getByRole("link", { name: "Creative portfolio" }).click();
+  await expect(page.getByRole("heading", { name: "Creative portfolio" })).toBeVisible();
+  await expect(main.getByText(/approved creative work/i)).toBeVisible();
+  await page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Case studies" }).click();
+  await expect(main.getByText(/verified case studies/i)).toBeVisible();
+  await page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Insights" }).click();
+  await expect(main.getByRole("article")).toHaveCount(3);
+  await main.getByRole("link", { name: /why useful content/i }).click();
+  await expect(page).toHaveURL(/insights\/useful-content$/);
+  await expect(page).toHaveTitle(/Why useful content.*VAJREX/);
+  await expect(main.getByRole("heading", { name: "Related insights" })).toBeVisible();
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", indexable ? "index, follow" : "noindex, nofollow");
+  if (configured) {
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", testOrigin + "/insights/useful-content");
+  }
+  await main.getByRole("link", { name: "All insights" }).click();
+  await expect(page).toHaveURL(/insights$/);
+  expect((await request.get("/insights/unknown")).status()).toBe(404);
+});
+
+test("growth stages and FAQ work without JavaScript", async ({ browser }) => {
+  test.skip(mode !== "missing");
+  const context = await browser.newContext({ javaScriptEnabled: false, reducedMotion: "reduce" });
+  try {
+    const page = await context.newPage();
+    await page.goto("/");
+    const journey = page.locator("#approach");
+    for (const stage of ["Understand", "Position", "Execute", "Refine"]) {
+      await expect(journey.getByRole("heading", { name: stage, exact: true })).toBeVisible();
+    }
+    const questions = page.locator("details.faq");
+    await questions.nth(0).locator("summary").click();
+    await questions.nth(1).locator("summary").click();
+    await expect(questions.nth(0).locator("p")).toBeHidden();
+    await expect(questions.nth(1).locator("p")).toBeVisible();
+  } finally {
+    await context.close();
+  }
+});
 
 test("configured booking fits mobile and retains the external fallback without JavaScript", async ({ browser }) => {
   test.skip(mode !== "configured");
