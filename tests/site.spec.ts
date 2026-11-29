@@ -13,6 +13,11 @@ test.beforeEach(async ({ page }) => {
   page.on("console", (entry) => {
     if (entry.type() === "error") browserErrors.push(entry.text());
   });
+  await page.addInitScript(() => {
+    document.addEventListener("securitypolicyviolation", (event) => {
+      console.error("CSP directive blocked: " + event.effectiveDirective);
+    });
+  });
   await page.route("https://calendly.com/**", (route) =>
     route.fulfill({ contentType: "text/html", body: "<title>Calendar fixture</title>" }),
   );
@@ -31,6 +36,10 @@ test("production security and crawler headers agree with the build", async ({ pa
   expect(csp).toContain("style-src-attr 'none'");
   expect(csp).toContain("style-src 'self'");
   expect(csp).toContain("frame-ancestors 'none'");
+  expect(csp).toContain("media-src 'self'");
+  expect(csp).not.toContain("app.netlify.com");
+  await expect(page.locator("main [style]")).toHaveCount(0);
+  expect(await page.getByRole("main").locator("iframe").count()).toBe(0);
   expect(csp).toContain(configured ? "frame-src https://calendly.com" : "frame-src 'none'");
   expect(csp).not.toContain("'unsafe-eval'");
   expect(headers["x-content-type-options"]).toBe("nosniff");
@@ -65,6 +74,9 @@ test("production security and crawler headers agree with the build", async ({ pa
     await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
   }
   expect((await request.get("/icon.svg")).ok()).toBe(true);
+  for (const privatePath of ["/.env.example", "/.git/config", "/package-lock.json", "/docs/privacy-draft.md"]) {
+    expect((await request.get(privatePath)).status()).toBe(404);
+  }
 });
 
 test("all consultation CTAs open the shared dialog without navigating", async ({ page }) => {
@@ -120,6 +132,7 @@ test("validates only direct HTTPS Calendly event URLs", () => {
     "https://calendly.com:8443/owner/event", "https://user@calendly.com/owner/event",
     "https://calendly.com/owner", "https://calendly.com/owner/event?email=example",
     "https://calendly.com/owner/event#details",
+    "https://calendly.com/owner/ev\tent",
   ]) {
     expect(getCalendlyUrl(value)).toBeUndefined();
   }
