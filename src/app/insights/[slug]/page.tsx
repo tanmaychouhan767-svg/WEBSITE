@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { InsightPhoto } from "@/components/site/insight-photo";
 import { InsightCards } from "@/components/site/insight-cards";
 import { articles, readingMinutes } from "@/content/insights";
 import { pageMetadata } from "@/lib/page-metadata";
@@ -30,6 +31,7 @@ export default async function InsightPage({ params }: Props) {
         <p className="eyebrow">{article.category} · {readingMinutes(article)} min read</p>
         <h1>{article.title}</h1>
         <p className="dek">{article.summary}</p>
+        <InsightPhoto article={article} feature />
         {article.sections.map(({ heading, paragraphs }) => (
           <section key={heading}>
             <h2>{heading}</h2>

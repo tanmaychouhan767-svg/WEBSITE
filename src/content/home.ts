@@ -1,18 +1,17 @@
 export const site = {
   title: "VAJREX — Built for Growth. Not Just Visibility.",
   description:
-    "VAJREX helps healthcare professionals, real estate businesses and ambitious brands build authority and generate meaningful opportunities through strategic content and performance marketing.",
+    "VAJREX helps established healthcare, real estate, e-commerce and finance businesses and independent experts build authority through strategic content and performance marketing.",
   themeColor: "#f8f7f3",
 };
 
 export const navigation = [
   { href: "/#services", label: "Services" },
-  { href: "/#industries", label: "Industries" },
+  { href: "/industries", label: "Industries" },
   { href: "/work", label: "Work" },
   { href: "/case-studies", label: "Case studies" },
   { href: "/insights", label: "Insights" },
   { href: "/#about", label: "About" },
-  { href: "/#contact", label: "Contact" },
 ];
 
 export const hero = {
@@ -21,7 +20,6 @@ export const hero = {
   emphasis: "Not just visibility.",
   description:
     "We help professionals and businesses build authority and turn the right audience’s attention into meaningful inquiries.",
-  ribbon: ["Strategy", "Authority", "Reach", "Growth"],
 };
 
 export const services = {
@@ -94,34 +92,6 @@ export const approach = {
   ],
 };
 
-export const industries = {
-  eyebrow: "Who we work with",
-  heading: "Expertise meets",
-  emphasis: "opportunity.",
-  description:
-    "For businesses where credibility and trust matter as much as reach.",
-  items: [
-    {
-      symbol: "✳",
-      title: "Healthcare & clinics",
-      description:
-        "Help patients understand your services through clear education reviewed by clinical experts.",
-    },
-    {
-      symbol: "▥",
-      title: "Real estate",
-      description:
-        "Show buyers what distinguishes a property and help interested prospects take the next step.",
-    },
-    {
-      symbol: "↗",
-      title: "Service businesses",
-      description:
-        "Explain the value of specialist services and reach people whose needs fit your offer.",
-    },
-  ],
-};
-
 export const about = {
   eyebrow: "About VAJREX",
   heading: "Growth is the work.",
@@ -180,6 +150,4 @@ export const contact = {
   emphasis: "go next?",
   description:
     "We’ll discuss your goals, where inquiries come from and what to prioritize next.",
-  bookingNotice:
-    "Preview mode: the booking calendar is not connected yet. No appointment is created and no personal information is collected.",
 };

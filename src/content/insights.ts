@@ -1,6 +1,7 @@
 export type Insight = {
   slug: string;
   category: string;
+  coverAlt: string;
   title: string;
   summary: string;
   sections: readonly { heading: string; paragraphs: readonly string[] }[];
@@ -9,6 +10,7 @@ export type Insight = {
 export const articles: readonly Insight[] = [
   {
     slug: "useful-content",
+    coverAlt: "Hands arranging a paper content plan beside a green notebook",
     category: "Content strategy",
     title: "Why useful content beats posting for the sake of posting",
     summary: "Build your editorial calendar around the questions people ask before they decide.",
@@ -37,6 +39,7 @@ export const articles: readonly Insight[] = [
   },
   {
     slug: "building-authority",
+    coverAlt: "A presenter speaking in front of a production camera",
     category: "Professional branding",
     title: "Building authority without chasing every trend",
     summary: "Give audiences a clear idea of what you know, how you work and when they can rely on you.",
@@ -65,6 +68,7 @@ export const articles: readonly Insight[] = [
   },
   {
     slug: "valuable-inquiries",
+    coverAlt: "Two colleagues reviewing printed charts during a consultation",
     category: "Performance",
     title: "What makes an inquiry valuable?",
     summary: "Use feedback from real conversations to understand which campaigns create relevant opportunities.",

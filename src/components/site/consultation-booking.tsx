@@ -1,61 +1,55 @@
 "use client";
 
-import { useState } from "react";
+import { createContext, useContext, useRef, useState, type ReactNode } from "react";
 
-type ConsultationBookingProps = {
-  url?: string;
-  unavailableNotice: string;
-};
+const BookingContext = createContext<{ url?: string; open: (trigger: HTMLElement) => void }>({
+  open() {},
+});
 
-export function ConsultationBooking({
-  url,
-  unavailableNotice,
-}: ConsultationBookingProps) {
-  const [calendarRequested, setCalendarRequested] = useState(false);
-  const label = (
-    <>Book a growth consultation <span aria-hidden="true">↗</span></>
-  );
+export function BookingProvider({ url, children }: { url?: string; children: ReactNode }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const trigger = useRef<HTMLElement>(null);
+  const [open, setOpen] = useState(false);
 
-  if (!url) {
-    return (
-      <>
-        <a className="btn" id="book" href="#booking-status">{label}</a>
-        <p className="notice" id="booking-status" role="status">{unavailableNotice}</p>
-      </>
-    );
+  function showBooking(element: HTMLElement) {
+    trigger.current = element;
+    dialog.current?.showModal();
+    setOpen(true);
   }
 
   return (
-    <details
-      className="booking"
-      onKeyDown={(event) => {
-        if (event.key !== "Escape" || !event.currentTarget.open) return;
-        event.currentTarget.open = false;
-        event.currentTarget.querySelector("summary")?.focus();
-      }}
-      onToggle={(event) => {
-        if (event.currentTarget.open) setCalendarRequested(true);
-      }}
-    >
-      <summary className="btn" id="book">{label}</summary>
-      <div className="booking-panel">
-        <p className="notice">
-          Calendly provides the booking calendar. Share only business contact
-          details and scheduling information. Please leave out patient or medical information.
-        </p>
-        <a className="booking-fallback" href={url} referrerPolicy="no-referrer">
-          Open the booking calendar on Calendly
-        </a>
-        {calendarRequested && (
-          <iframe
-            className="booking-calendar"
-            src={url}
-            title="Schedule a VAJREX growth consultation with Calendly"
-            loading="lazy"
-            referrerPolicy="no-referrer"
-          />
-        )}
-      </div>
-    </details>
+    <BookingContext.Provider value={{ url, open: showBooking }}>
+      {children}
+      <dialog ref={dialog} className="booking-dialog" aria-labelledby="booking-title" onClose={() => {
+        setOpen(false);
+        trigger.current?.focus();
+      }}>
+        <div className="booking-heading">
+          <h2 id="booking-title">Growth consultation</h2>
+          <form method="dialog"><button type="submit" aria-label="Close booking" autoFocus>×</button></form>
+        </div>
+        {url ? (
+          <>
+            <p>Share only business contact and scheduling information. Leave out patient or medical information.</p>
+            <a className="text-link" href={url} referrerPolicy="no-referrer">Open the booking calendar on Calendly</a>
+            {open && <iframe className="booking-calendar" src={url} title="Schedule a VAJREX growth consultation with Calendly" loading="lazy" referrerPolicy="no-referrer" />}
+          </>
+        ) : <p role="status">The booking calendar is currently unavailable.</p>}
+      </dialog>
+    </BookingContext.Provider>
+  );
+}
+
+export function BookingLink({ children, className = "btn" }: { children: ReactNode; className?: string }) {
+  const booking = useContext(BookingContext);
+  if (!booking.url) {
+    return <button type="button" className={className} onClick={(event) => booking.open(event.currentTarget)}>{children}</button>;
+  }
+  return (
+    <a className={className} href={booking.url} onClick={(event) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      booking.open(event.currentTarget);
+    }} referrerPolicy="no-referrer">{children}</a>
   );
 }

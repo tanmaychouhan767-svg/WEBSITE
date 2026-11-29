@@ -1,11 +1,14 @@
+import { ArrowIcon } from "./arrow-icon";
 import Link from "next/link";
-import { about, approach, contact, faq, hero, industries, services } from "@/content/home";
+import { about, approach, contact, faq, hero, services } from "@/content/home";
+import { targetIndustries } from "@/content/industries";
 import { articles } from "@/content/insights";
 import { portfolioCollections } from "@/content/portfolio";
 import { Disclosure } from "@/components/ui/disclosure";
-import { getCalendlyUrl } from "@/lib/site-config";
-import { ConsultationBooking } from "./consultation-booking";
+import { BookingLink } from "./consultation-booking";
 import { InsightCards } from "./insight-cards";
+import { FlowArt } from "./flow-art";
+import { JourneyMap } from "./mobile-journey";
 import { SectionIntro } from "./section-intro";
 
 export function Hero() {
@@ -18,20 +21,23 @@ export function Hero() {
             <h1>{hero.heading}<br /><em>{hero.emphasis}</em></h1>
             <p>{hero.description}</p>
             <div className="actions">
-              <a href="#contact" className="btn">Discuss your growth <span aria-hidden="true">↗</span></a>
+              <BookingLink>Discuss your growth <ArrowIcon /></BookingLink>
               <a href="#approach" className="btn secondary">Our approach <span aria-hidden="true">↓</span></a>
             </div>
           </div>
-          {/* SVG is already optimized. A native image avoids inline styles under the production CSP. */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="hero-art" src="/v4/ascent.svg" alt="" width={680} height={540} fetchPriority="high" />
+          <FlowArt />
         </div>
       </section>
-      <div className="ribbon">
-        <ol className="wrap" aria-label="Our growth philosophy">
-          {hero.ribbon.map((label) => <li key={label}>{label}</li>)}
+      <section className="philosophy" aria-label="Our growth philosophy">
+        <ol className="wrap">
+          {[
+            ["Strategy", "Decide where to focus."],
+            ["Authority", "Make expertise visible."],
+            ["Reach", "Find the right audience."],
+            ["Growth", "Turn interest into conversations."],
+          ].map(([name, copy]) => <li key={name}><strong>{name}</strong><span>{copy}</span></li>)}
         </ol>
-      </div>
+      </section>
     </>
   );
 }
@@ -77,7 +83,7 @@ export function Approach() {
     <section className="journey dark" id="approach">
       <div className="wrap">
         <SectionIntro {...approach} />
-        <div className="journey-map">
+        <JourneyMap>
           <svg className="journey-horizontal" viewBox="0 0 1000 142" preserveAspectRatio="none" aria-hidden="true">
             <path className="journey-track" d={journeyPaths.horizontal} />
             <path className="journey-progress" d={journeyPaths.horizontal} pathLength="1" />
@@ -95,25 +101,30 @@ export function Approach() {
               </li>
             ))}
           </ol>
-        </div>
+        </JourneyMap>
       </div>
     </section>
   );
 }
 
-export function Industries() {
+export function Industries({ standalone = false }: { standalone?: boolean }) {
+  const Heading = standalone ? "h1" : "h2";
   return (
     <section id="industries" className="soft">
       <div className="wrap editorial">
-        <SectionIntro {...industries} />
-        <div>
-          {industries.items.map(({ title, symbol, description }) => (
-            <article className="industry" key={title}>
-              <span className="symbol" aria-hidden="true">{symbol}</span>
-              <div><h3>{title}</h3><p>{description}</p></div>
-            </article>
-          ))}
+        <div className="industry-intro">
+          <p className="eyebrow">Who we work with</p>
+          <Heading>Expertise meets <em>opportunity.</em></Heading>
+          <p>For established businesses and experts investing in long-term growth.</p>
         </div>
+        <ul className="industry-list">
+          {targetIndustries.map(({ slug, name, headline }) => (
+            <li key={slug}><Link className="industry-link" href={`/industries/${slug}`}>
+              <span><strong>{name}</strong><small>{headline}</small></span>
+              <ArrowIcon />
+            </Link></li>
+          ))}
+        </ul>
       </div>
     </section>
   );
@@ -130,7 +141,7 @@ export function Work() {
               <h3>{title}</h3>
               <p>{description}</p>
               <p className="availability">{empty}</p>
-              <Link className="text-link" href={path}>{title} <span aria-hidden="true">↗</span></Link>
+              <Link className="text-link" href={path}>{title} <ArrowIcon /></Link>
             </article>
           ))}
         </div>
@@ -145,7 +156,7 @@ export function Insights() {
       <div className="wrap">
         <SectionIntro eyebrow="Insights" heading="Ideas worth" emphasis="sharing." />
         <InsightCards articles={articles} />
-        <Link href="/insights" className="text-link">All insights <span aria-hidden="true">↗</span></Link>
+        <Link href="/insights" className="text-link">All insights <ArrowIcon /></Link>
       </div>
     </section>
   );
@@ -192,9 +203,9 @@ export function Contact() {
         <div>
           <SectionIntro {...contact} description={undefined} />
           <p>{contact.description}</p>
-          <ConsultationBooking url={getCalendlyUrl()} unavailableNotice={contact.bookingNotice} />
+          <BookingLink>Book a growth consultation <ArrowIcon /></BookingLink>
         </div>
-        <div className="contact-art" aria-hidden="true" />
+        <FlowArt consultation />
       </div>
     </section>
   );

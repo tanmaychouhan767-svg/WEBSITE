@@ -1,4 +1,6 @@
+import { ArrowIcon } from "./arrow-icon";
 import Link from "next/link";
+import { BookingLink } from "./consultation-booking";
 import type { portfolioCollections } from "@/content/portfolio";
 
 export function PortfolioPage({ collection }: { collection: (typeof portfolioCollections)[number] }) {
@@ -13,7 +15,7 @@ export function PortfolioPage({ collection }: { collection: (typeof portfolioCol
           ))}
         </ul>
       ) : <p className="tile">{collection.empty}</p>}
-      <Link className="text-link" href="/#contact">Discuss your growth <span aria-hidden="true">↗</span></Link>
+      <BookingLink>Discuss your growth <ArrowIcon /></BookingLink>
     </section>
   );
 }
