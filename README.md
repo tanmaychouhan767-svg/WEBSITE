@@ -49,15 +49,12 @@ docs/
 netlify.toml         Netlify build configuration
 ```
 
-The home page is pre-rendered with Server Components and revalidated daily so the server-rendered footer year can roll forward. The mobile navigation is the only site-authored Client Component. FAQs and insight disclosures use native `details` and `summary` elements.
+The home page is pre-rendered with Server Components and revalidated daily so the server-rendered footer year can roll forward. The mobile navigation and on-demand booking disclosure are the site-authored Client Components. FAQs and insight disclosures use native `details` and `summary` elements.
 
 The global stylesheet keeps the V2 cascade. Tailwind's theme and utilities are available, with Preflight omitted to preserve the original browser defaults. The Latin font subsets retain the original font-face weight mapping and fallback stacks. Each family ships with its upstream license. [Bricolage Grotesque](https://github.com/google/fonts/tree/main/ofl/bricolagegrotesque) · [Instrument Serif](https://github.com/google/fonts/tree/main/ofl/instrumentserif) · [Manrope](https://github.com/google/fonts/tree/main/ofl/manrope)
 
-## Security and hosting
+## Booking, SEO and production
 
-- Next.js 16.4.6 is above the 16.4.5 patch level listed in the November 3 Next.js advisories reviewed for this migration. The React 19.3 line lists 19.3.1 among the patched React Server Components versions. The full and production-only npm audits reported zero known vulnerabilities on November 29, 2026. [Next.js advisories](https://github.com/vercel/next.js/security/advisories) · [React advisories](https://github.com/react/react/security/advisories)
-- Production responses set a Content Security Policy and block framing. The policy allows inline scripts for the static App Router bootstrap and restricts connections, CSS and fonts to the site origin. This leaves inline script execution as a limitation of the static rendering setup. [Next.js CSP guidance](https://nextjs.org/docs/app/guides/content-security-policy)
-- The project has no required application environment variables. Netlify is configured to build with Node.js 24 and use its built-in Next.js integration. Hosting settings and deployment behavior still need validation on Netlify. [Netlify Next.js runtime](https://github.com/netlify/next-runtime)
-- The consultation button opens the original booking status notice. The booking service, approved portfolio content, business contact details, and privacy notice are pending release work.
+Copy .env.example to a local environment file and fill in only verified values. The site supports an optional direct HTTPS Calendly event URL and a final HTTPS site origin. Leave SITE_INDEXABLE false until production is approved. See the [production readiness guide](docs/production-readiness.md) and [privacy draft](docs/privacy-draft.md).
 
-Next.js automatic agent-rule generation is disabled so development runs preserve the repository’s `AGENTS.md`. CI runs installation, linting, type checks, an audit gate for high or critical findings, and a production build. Dependabot checks npm and GitHub Actions dependencies weekly.
+Install Playwright Chromium with `npx playwright install chromium`. Then run `npm run test:e2e` against the default missing-config production build. Use E2E_MODE=invalid, E2E_MODE=configured or E2E_MODE=preview with the same command for the other build variants. The test runner supplies isolated public configuration and intercepts the synthetic Calendly request.

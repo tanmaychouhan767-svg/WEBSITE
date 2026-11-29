@@ -10,6 +10,8 @@ import {
   services,
   work,
 } from "@/content/home";
+import { getCalendlyUrl } from "@/lib/site-config";
+import { ConsultationBooking } from "./consultation-booking";
 import { SectionIntro } from "./section-intro";
 
 export function Hero() {
@@ -204,12 +206,10 @@ export function Contact() {
           {contact.heading} <em>{contact.emphasis}</em>
         </h2>
         <p>{contact.description}</p>
-        <a className="btn" id="book" href="#booking-status">
-          Book a growth consultation <span aria-hidden="true">↗</span>
-        </a>
-        <p className="notice" id="booking-status" role="status">
-          {contact.bookingNotice}
-        </p>
+        <ConsultationBooking
+          url={getCalendlyUrl()}
+          unavailableNotice={contact.bookingNotice}
+        />
       </div>
     </section>
   );

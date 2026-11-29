@@ -678,3 +678,37 @@ footer .brand-mark {
 .about .tile p + h3 {
   margin-top: 24px;
 }
+
+.booking > summary {
+  list-style: none;
+}
+
+.booking > summary::-webkit-details-marker {
+  display: none;
+}
+
+.booking-fallback {
+  display: inline-block;
+  margin: 8px 0 16px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.booking-calendar {
+  display: block;
+  width: 100%;
+  max-width: 920px;
+  height: 760px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--white);
+}
+
+@media (max-width: 364px) {
+  .booking-calendar {
+    width: calc(100% + 44px);
+    margin-inline: -22px;
+    border-inline: 0;
+    border-radius: 0;
+  }
+}

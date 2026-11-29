@@ -20,10 +20,16 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
-          node-version: '24'
+          node-version: '24.22.3'
           cache: npm
       - run: npm ci --strict-peer-deps
       - run: npm run lint
       - run: npm run typecheck
-      - run: npm audit --audit-level=high
+      - run: npm audit
       - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Test production builds
+        run: |
+          for mode in missing invalid configured preview; do
+            E2E_MODE="$mode" npm run test:e2e || exit $?
+          done
