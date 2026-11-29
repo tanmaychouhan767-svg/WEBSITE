@@ -1,5 +1,8 @@
 "use client";
 
+import Link from "next/link";
+
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 type MobileNavigationProps = {
@@ -8,6 +11,7 @@ type MobileNavigationProps = {
 };
 
 export function MobileNavigation({ links, children }: MobileNavigationProps) {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
 
@@ -29,9 +33,14 @@ export function MobileNavigation({ links, children }: MobileNavigationProps) {
     <>
       <div className={open ? "navlinks open" : "navlinks"} id="navlinks">
         {links.map(({ href, label }) => (
-          <a key={href} href={href} onClick={() => setOpen(false)}>
+          <Link
+            key={href}
+            href={href}
+            aria-current={href === pathname ? "page" : undefined}
+            onClick={() => setOpen(false)}
+          >
             {label}
-          </a>
+          </Link>
         ))}
       </div>
       {children}

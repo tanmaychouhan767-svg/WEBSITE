@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { navigation } from "@/content/home";
 import { BrandLink } from "./brand-link";
 import { MobileNavigation } from "./mobile-navigation";
@@ -8,9 +9,9 @@ export function SiteHeader() {
       <nav className="wrap" aria-label="Main navigation">
         <BrandLink />
         <MobileNavigation links={navigation}>
-          <a className="btn nav-cta" href="#contact">
+          <Link className="btn nav-cta" href="/#contact">
             {"Let's talk"} <span aria-hidden="true">↗</span>
-          </a>
+          </Link>
         </MobileNavigation>
       </nav>
     </header>
