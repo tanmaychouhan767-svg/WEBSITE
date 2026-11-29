@@ -30,7 +30,7 @@ Montserrat and Philosopher are local Latin WOFF2 subsets distributed by Google F
 
 - Clean install with `npm ci --strict-peer-deps`, lint, typecheck and a production build.
 - npm dependency audit reported zero vulnerabilities at the time of verification.
-- Production Playwright coverage includes widths 320, 390, 768, 1024, 1440, 1920 and 2560 px, booking availability, preview indexing, actual CSP headers, keyboard disclosure behavior, reduced motion and insight navigation.
+- All four production Playwright modes passed. Missing booking passed 14 tests, invalid booking passed 4, configured booking passed 5, and preview passed 4. Skips are mode-specific. Coverage includes widths 320, 390, 768, 1024, 1440, 1920 and 2560 px, booking availability, preview indexing, actual CSP headers, keyboard disclosure behavior, reduced motion and insight navigation.
 - axe-core found no WCAG 2 A/AA or 2.1 AA violations on the homepage, portfolio and case study listings, Insights listing and one article at 390 px and 1440 px. This automated scan covers the default page states.
 - Browsers without CSS scroll-driven animation support show the entire journey statically. Chromium was used for browser verification.
 - Booking was verified against a fixture. The real Calendly event, Netlify hosting and hosted preview were outside the local verification. Portfolio detail routes are deferred until approved entries are available.
